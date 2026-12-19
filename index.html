@@ -105,6 +105,8 @@ footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
   <label id="player-label" for="player">ID Player</label>
   <input id="player" placeholder="Masukkan ID Player">
 
+  <div id="robux-note" class="note" style="display:none;margin-top:12px"></div>
+
   <label for="package">Nominal Top Up</label>
   <select id="package">
    <option value="">Pilih nominal</option>
@@ -184,8 +186,26 @@ const packages = {
  "Mobile Legends": {},
  "PUBG Mobile": {},
  "Robux": {
-  "Robux via Gift": [],
-  "Robux via Login": []
+  "ROBUX VIA USERNAME": [
+   {name:"100 Robux",price:17000},{name:"200 Robux",price:34000},{name:"300 Robux",price:51000},
+   {name:"400 Robux",price:67000},{name:"500 Robux",price:75000},{name:"600 Robux",price:89000},
+   {name:"700 Robux",price:105000},{name:"800 Robux",price:119000},{name:"900 Robux",price:135000},
+   {name:"1.000 Robux",price:150000},{name:"1.500 Robux",price:209000},{name:"2.000 Robux",price:299000},
+   {name:"5.000 Robux",price:699000}
+  ],
+  "ROBUX VIA LOGIN": [
+   {name:"80 Robux",price:17000},{name:"400 Robux",price:79000},{name:"500 Robux",price:82000},
+   {name:"800 Robux",price:155000},{name:"1.000 Robux",price:160000},{name:"1.500 Robux",price:229000},
+   {name:"1.700 Robux",price:285000},{name:"2.000 Robux",price:305000},{name:"4.500 Robux",price:659000},
+   {name:"10.000 Robux",price:1290000},{name:"22.500 Robux",price:2950000}
+  ],
+  "ROBUX VIA GAMEPASS (5 HARI)": [
+   {name:"100 Robux",price:16000},{name:"500 Robux",price:75000},{name:"1.000 Robux",price:149000},
+   {name:"1.500 Robux",price:210000},{name:"2.000 Robux",price:299000},{name:"3.000 Robux",price:470000},
+   {name:"4.000 Robux",price:680000},{name:"5.000 Robux",price:800000},{name:"6.000 Robux",price:960000},
+   {name:"7.000 Robux",price:1120000},{name:"8.000 Robux",price:1280000},{name:"9.000 Robux",price:1220000},
+   {name:"10.000 Robux",price:1350000}
+  ]
  }
 };
 
@@ -224,6 +244,7 @@ function updateCategories(){
 
 function updatePackages(){
  const category=document.getElementById("category").value;
+ updateRobuxNote(category);
  const select=document.getElementById("package");
  const list=(packages[game] && packages[game][category]) || [];
  select.innerHTML="";
@@ -247,6 +268,21 @@ function updatePackages(){
  }else{
   selectedPrice=0;
   document.getElementById("price").textContent="Rp0";
+ }
+}
+
+
+function updateRobuxNote(category){
+ const note=document.getElementById("robux-note");
+ if(game!=="Robux" || !category){note.style.display="none";note.innerHTML="";return;}
+ note.style.display="block";
+ if(category==="Robux via Username"){
+  note.innerHTML="<strong>Catatan Robux via Username</strong><br>Pengiriman Robux melalui username Roblox.<br>Tidak perlu memberikan password atau akses login akun.<br>Proses lebih praktis tanpa menunggu masa pending Gamepass.<br>Pastikan data akun diisi dengan benar agar proses berjalan lancar.";
+ }else if(category==="Robux via Gamepass (5 Hari)"){
+  note.innerHTML="<strong>Catatan Khusus Robux via Gamepass (5 Hari)</strong><br><br><strong>1. Buat Gamepass</strong><br>1. Buka situs Roblox di browser (di HP, aktifkan Situs Desktop / Desktop site), lalu login dan masuk ke Create / Dashboard.<br>2. Pilih experience kamu (harus sudah dipublikasikan).<br>3. Buka menu Monetization &gt; Passes (di beberapa tampilan disebut Tiket), lalu klik Create a Pass.<br>4. Isi nama (bebas), lalu klik Create Pass.<br><br><strong>2. Setting Harga Robux &amp; Aktifkan Penjualan</strong><br>1. Klik Gamepass yang baru dibuat (status awalnya biasanya belum dijual).<br>2. Masuk ke tab Sales.<br>3. Nyalakan Item for Sale.<br>4. Masukkan jumlah Robux sesuai arahan admin (chat WhatsApp).<br>5. Klik Save Changes.";
+ }else{
+  note.style.display="none";
+  note.innerHTML="";
  }
 }
 
@@ -286,7 +322,7 @@ function order(){
  playerLabel+": "+player+"%0A"+
  "Nominal: "+item.name+"%0A"+
  "Total: Rp"+selectedPrice.toLocaleString("id-ID")+
- "%0A%0AMohon informasi pembayaran QRIS.";
+ (game==="Robux" && category==="ROBUX VIA LOGIN" ? "%0A%0ASaya sudah menyiapkan email/username akun. Mohon konfirmasi prosedur aman; saya tidak mengirim password melalui chat." : "%0A%0AMohon informasi pembayaran QRIS.");
  window.open("https://wa.me/6282260325628?text="+message,"_blank");
 }
 
