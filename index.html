@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SPACE DIAMONDS - Game Top Up</title>
+<title>TOKO SPACE - Game Top Up</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -33,11 +32,7 @@ main{max-width:950px;margin:auto;padding:35px 18px}
 .game.active{border:2px solid #55a8ff;background:#17283b}
 .game b{display:block;margin-top:10px;font-size:13px}
 .game .emoji{font-size:30px}
-.game-logo{width:100%;max-width:130px;height:62px;object-fit:contain;display:block;margin:0 auto 8px}
-.payment{margin-top:18px;padding:18px;background:#101722;border:1px solid #34445b;border-radius:14px;text-align:center}
-.payment img{display:block;width:min(100%,360px);height:auto;margin:14px auto;border-radius:8px;background:#fff}
-.payment h3{margin:4px 0 8px}.payment .note{max-width:520px;margin:8px auto}
-.qris-name{font-weight:bold;color:#fff}
+.game-logo{width:58px;height:58px;object-fit:cover;border-radius:10px;display:block;margin:0 auto}
 .panel{
  background:#151923;border:1px solid #303747;
  border-radius:15px;padding:20px;margin-top:16px;
@@ -60,6 +55,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
  margin-top:20px;font-size:18px;font-weight:bold;
 }
 footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
+
+.qris-image{display:block;width:min(100%,420px);height:auto;margin:18px auto;border-radius:10px;background:#fff}
+.payment-instruction{color:#d6deeb;font-size:14px;line-height:1.7}
+.admin-link{display:block;text-align:center;text-decoration:none;background:#168a50;color:white;font-weight:bold;padding:14px;border-radius:9px;margin-top:14px}
+
 @media(max-width:550px){
  .games{grid-template-columns:repeat(2,1fr)}
  .hero h1{font-size:29px}
@@ -68,46 +68,44 @@ footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
 </head>
 <body>
 <header>
- <div class="logo">SPACE <span>DIAMONDS</span></div>
- <small>SPACE DIAMONDS</small>
+ <div class="logo">TOKO <span>SPACE</span></div>
+ <small>IG @tokospacediamonds</small>
 </header>
 
 <main>
  <div class="hero">
   <h1>Top Up Game Favoritmu</h1>
-  <p>Top up cepat, mudah, dan praktis bersama Space Diamonds.</p>
+  <p>Pilih game, tentukan nominal, dan pesan dengan mudah.</p>
  </div>
 
  <div class="section">1. Pilih Game</div>
  <div class="games">
   <div class="game active" onclick="chooseGame('Free Fire',this)">
-   <img class="game-logo" src="assets/free-fire-logo.webp" alt="Logo Free Fire"><b>Free Fire</b>
+   <img class="game-logo" src="assets/free-fire.webp" alt="Logo Free Fire"><b>Free Fire</b>
   </div>
   <div class="game" onclick="chooseGame('Mobile Legends',this)">
-   <span class="emoji">⚔️</span><b>Mobile Legends</b>
+   <img class="game-logo" src="assets/mobile-legends.webp" alt="Logo Mobile Legends"><b>Mobile Legends</b>
   </div>
   <div class="game" onclick="chooseGame('PUBG Mobile',this)">
-   <span class="emoji">🎯</span><b>PUBG Mobile</b>
+   <img class="game-logo" src="assets/pubg-mobile.webp" alt="Logo PUBG Mobile"><b>PUBG Mobile</b>
   </div>
-  <div class="game" onclick="chooseGame('Genshin Impact',this)">
-   <span class="emoji">✨</span><b>Genshin Impact</b>
+  <div class="game" onclick="chooseGame('Robux',this)">
+   <img class="game-logo" src="assets/roblox.webp" alt="Logo Robux"><b>Robux</b>
   </div>
  </div>
 
  <div class="panel">
   <div class="section">2. Detail Pesanan</div>
-  <label>Kategori Free Fire</label>
-  <select id="category">
-   <option value="Diamond">Diamond</option>
-   <option value="Membership Mingguan">Membership Mingguan</option>
-   <option value="Membership Bulanan">Membership Bulanan</option>
-   <option value="Booyah Card">Booyah Card</option>
-  </select>
 
-  <label>ID Player</label>
+  <div id="category-wrap">
+   <label id="category-label" for="category">Kategori Free Fire</label>
+   <select id="category"></select>
+  </div>
+
+  <label id="player-label" for="player">ID Player</label>
   <input id="player" placeholder="Masukkan ID Player">
 
-  <label>Nominal Top Up</label>
+  <label for="package">Nominal Top Up</label>
   <select id="package">
    <option value="">Pilih nominal</option>
   </select>
@@ -118,20 +116,21 @@ footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
   </div>
 
   <button onclick="order()">Pesan Sekarang via WhatsApp</button>
-  <p class="note">Setelah membuat pesanan melalui WhatsApp, scan QRIS di bawah ini. Pastikan nominal pembayaran sesuai total pesanan. Pesanan diproses setelah pembayaran masuk dan diverifikasi admin.</p>
-  <div class="payment" id="payment">
-   <h3>Pembayaran QRIS</h3>
-   <div class="qris-name">SPACE ECOSYSTEM</div>
-   <img src="assets/qris-space.jpg" alt="QRIS pembayaran SPACE ECOSYSTEM">
-   <p class="note">Scan menggunakan aplikasi pembayaran yang mendukung QRIS. Masukkan atau periksa nominal sesuai total pesanan sebelum membayar.</p>
-   <p class="note">Pembayaran QRIS ini bersifat statis. Konfirmasi pembayaran dilakukan secara manual oleh admin.</p>
-  </div>
+  <p class="note">Bayar menggunakan QRIS di bawah, lalu screenshot bukti pembayaran dan kirim ke WhatsApp admin. Pesanan diproses setelah pembayaran diverifikasi.</p>
+ </div>
+
+ <div class="panel payment-panel">
+  <div class="section">3. Pembayaran via QRIS</div>
+  <p class="note">Scan QRIS di bawah ini untuk melakukan pembayaran sesuai total pesanan.</p>
+  <img class="qris-image" src="assets/qris-toko-space.webp" alt="QRIS pembayaran TOKO SPACE">
+  <p class="payment-instruction"><strong>Penting:</strong> Setelah pembayaran berhasil, screenshot bukti transfer/pembayaran. Kirim screenshot tersebut ke WhatsApp admin agar pesanan dapat diverifikasi dan diproses.</p>
+  <a class="admin-link" href="https://wa.me/6282260325628" target="_blank" rel="noopener">Kirim bukti pembayaran ke Admin WhatsApp</a>
  </div>
 </main>
 
 <footer>
- SPACE DIAMONDS © 2026<br>
- Top Up Game Favoritmu
+ TOKO SPACE © 2026<br>
+ Your Trusted Game Top Up Store
 </footer>
 
 <script>
@@ -141,53 +140,129 @@ const packages = {
    {name:"12 DM",price:2000},
    {name:"25 DM",price:5000},
    {name:"50 DM",price:7000},
-   {name:"100 DM",price:13000},
+   {name:"127 DM",price:17000},
    {name:"140 DM",price:19000},
    {name:"210 DM",price:28000},
+   {name:"323 DM",price:43000},
+   {name:"350 DM",price:46000},
    {name:"355 DM",price:46000},
    {name:"510 DM",price:68000},
    {name:"655 DM",price:87000},
    {name:"1.075 DM",price:135000},
+   {name:"1.080 DM",price:137000},
+   {name:"1.200 DM",price:152000},
+   {name:"1.285 DM",price:163000},
    {name:"1.450 DM",price:180000},
+   {name:"1.800 DM",price:227000},
+   {name:"1.875 DM",price:236000},
+   {name:"1.973 DM",price:250000},
+   {name:"2.160 DM",price:272000},
    {name:"2.180 DM",price:270000},
+   {name:"2.400 DM",price:302000},
+   {name:"3.309 DM",price:416000},
+   {name:"3.600 DM",price:453000},
    {name:"3.640 DM",price:450000},
-   {name:"7.290 DM",price:900000}
+   {name:"3.800 DM",price:476000},
+   {name:"4.000 DM",price:500000},
+   {name:"4.450 DM",price:557000},
+   {name:"4.800 DM",price:600000},
+   {name:"6.480 DM",price:812000},
+   {name:"6.900 DM",price:863000},
+   {name:"7.290 DM",price:900000},
+   {name:"9.800 DM",price:1223000},
+   {name:"36.500 DM",price:4548000},
+   {name:"73.100 DM",price:7729000}
   ],
-  "Membership Mingguan": [{name:"Membership Mingguan",price:28000}],
-  "Membership Bulanan": [{name:"Membership Bulanan",price:85000}],
-  "Booyah Card": [{name:"Booyah Card",price:44000}]
+  "Membership": [
+   {name:"Membership Mingguan",price:28000},
+   {name:"Membership Bulanan",price:85000}
+  ],
+  "Booyah Card": [
+   {name:"Booyah Pass Card",price:44000}
+  ]
  },
  "Mobile Legends": {},
  "PUBG Mobile": {},
- "Genshin Impact": {}
+ "Robux": {
+  "Robux via Gift": [],
+  "Robux via Login": []
+ }
 };
+
+let game="Free Fire";
+let selectedPrice=0;
+
+function updatePlayerField(){
+ const isRobux=(game==="Robux");
+ const label=document.getElementById("player-label");
+ const input=document.getElementById("player");
+ if(isRobux){
+  label.textContent="Username Roblox";
+  input.placeholder="Masukkan Username Roblox";
+ }else{
+  label.textContent="ID Player";
+  input.placeholder="Masukkan ID Player";
+ }
+}
+
+function updateCategories(){
+ const wrap=document.getElementById("category-wrap");
+ const label=document.getElementById("category-label");
+ const categorySelect=document.getElementById("category");
+ const categories=Object.keys(packages[game] || {});
+ categorySelect.innerHTML="";
+
+ if(categories.length===0){
+  wrap.style.display="none";
+ }else{
+  wrap.style.display="block";
+  label.textContent="Kategori "+game;
+  categories.forEach(cat=>categorySelect.add(new Option(cat,cat)));
+ }
+ updatePackages();
+}
 
 function updatePackages(){
  const category=document.getElementById("category").value;
  const select=document.getElementById("package");
- select.innerHTML='<option value="">Pilih nominal</option>';
  const list=(packages[game] && packages[game][category]) || [];
+ select.innerHTML="";
+
+ if(list.length===0){
+  select.add(new Option("Belum tersedia",""));
+  selectedPrice=0;
+  document.getElementById("price").textContent="Rp0";
+  return;
+ }
+
+ select.add(new Option("Pilih nominal",""));
  list.forEach((p,i)=>{
   select.add(new Option(p.name+" - Rp"+p.price.toLocaleString("id-ID"),i));
  });
- selectedPrice=0;
- document.getElementById("price").textContent="Rp0";
-}
 
-let game="Free Fire";
-let selectedPrice=0;
+ if(list.length===1){
+  select.value="0";
+  selectedPrice=list[0].price;
+  document.getElementById("price").textContent="Rp"+selectedPrice.toLocaleString("id-ID");
+ }else{
+  selectedPrice=0;
+  document.getElementById("price").textContent="Rp0";
+ }
+}
 
 function chooseGame(name,el){
  game=name;
  document.querySelectorAll(".game").forEach(x=>x.classList.remove("active"));
  el.classList.add("active");
- updatePackages();
+ updatePlayerField();
+ updateCategories();
 }
 
 document.getElementById("category").addEventListener("change",updatePackages);
 document.getElementById("package").addEventListener("change",function(){
  const category=document.getElementById("category").value;
- const p=(packages[game] && packages[game][category]) ? packages[game][category][this.value] : null;
+ const list=(packages[game] && packages[game][category]) || [];
+ const p=list[this.value];
  selectedPrice=p?p.price:0;
  document.getElementById("price").textContent=
  "Rp"+selectedPrice.toLocaleString("id-ID");
@@ -196,17 +271,19 @@ document.getElementById("package").addEventListener("change",function(){
 function order(){
  const player=document.getElementById("player").value.trim();
  const select=document.getElementById("package");
- if(!player||select.value===""){
-  alert("Lengkapi ID Player dan nominal top up.");
+ const category=document.getElementById("category").value;
+ const list=(packages[game] && packages[game][category]) || [];
+ const item=list[select.value];
+ const playerLabel=(game==="Robux")?"Username Roblox":"ID Player";
+ if(!player||!item){
+  alert("Lengkapi "+playerLabel+" dan nominal top up.");
   return;
  }
- const category=document.getElementById("category").value;
- const item=packages[game][category][select.value];
  const message=
  "Halo TOKO SPACE, saya ingin memesan:%0A"+
  "Game: "+game+"%0A"+
- "ID Player: "+player+"%0A"+
- "Kategori: "+category+"%0A"+
+ (category ? "Kategori: "+category+"%0A" : "")+
+ playerLabel+": "+player+"%0A"+
  "Nominal: "+item.name+"%0A"+
  "Total: Rp"+selectedPrice.toLocaleString("id-ID")+
  "%0A%0AMohon informasi pembayaran QRIS.";
