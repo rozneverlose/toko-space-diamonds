@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOKO SPACE - Game Top Up</title>
+<title>SPACE DIAMONDS - Game Top Up</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -33,6 +33,11 @@ main{max-width:950px;margin:auto;padding:35px 18px}
 .game.active{border:2px solid #55a8ff;background:#17283b}
 .game b{display:block;margin-top:10px;font-size:13px}
 .game .emoji{font-size:30px}
+.game-logo{width:100%;max-width:130px;height:62px;object-fit:contain;display:block;margin:0 auto 8px}
+.payment{margin-top:18px;padding:18px;background:#101722;border:1px solid #34445b;border-radius:14px;text-align:center}
+.payment img{display:block;width:min(100%,360px);height:auto;margin:14px auto;border-radius:8px;background:#fff}
+.payment h3{margin:4px 0 8px}.payment .note{max-width:520px;margin:8px auto}
+.qris-name{font-weight:bold;color:#fff}
 .panel{
  background:#151923;border:1px solid #303747;
  border-radius:15px;padding:20px;margin-top:16px;
@@ -63,20 +68,20 @@ footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
 </head>
 <body>
 <header>
- <div class="logo">TOKO <span>SPACE</span></div>
- <small>@tokospacediamonds</small>
+ <div class="logo">SPACE <span>DIAMONDS</span></div>
+ <small>SPACE DIAMONDS</small>
 </header>
 
 <main>
  <div class="hero">
   <h1>Top Up Game Favoritmu</h1>
-  <p>Pilih game, tentukan nominal, dan pesan dengan mudah.</p>
+  <p>Top up cepat, mudah, dan praktis bersama Space Diamonds.</p>
  </div>
 
  <div class="section">1. Pilih Game</div>
  <div class="games">
   <div class="game active" onclick="chooseGame('Free Fire',this)">
-   <span class="emoji">🔥</span><b>Free Fire</b>
+   <img class="game-logo" src="assets/free-fire-logo.webp" alt="Logo Free Fire"><b>Free Fire</b>
   </div>
   <div class="game" onclick="chooseGame('Mobile Legends',this)">
    <span class="emoji">⚔️</span><b>Mobile Legends</b>
@@ -91,6 +96,14 @@ footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
 
  <div class="panel">
   <div class="section">2. Detail Pesanan</div>
+  <label>Kategori Free Fire</label>
+  <select id="category">
+   <option value="Diamond">Diamond</option>
+   <option value="Membership Mingguan">Membership Mingguan</option>
+   <option value="Membership Bulanan">Membership Bulanan</option>
+   <option value="Booyah Card">Booyah Card</option>
+  </select>
+
   <label>ID Player</label>
   <input id="player" placeholder="Masukkan ID Player">
 
@@ -105,25 +118,61 @@ footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
   </div>
 
   <button onclick="order()">Pesan Sekarang via WhatsApp</button>
-  <p class="note">Pembayaran dilakukan melalui QRIS TOKO SPACE. Pesanan akan diproses manual setelah pembayaran diverifikasi admin.</p>
+  <p class="note">Setelah membuat pesanan melalui WhatsApp, scan QRIS di bawah ini. Pastikan nominal pembayaran sesuai total pesanan. Pesanan diproses setelah pembayaran masuk dan diverifikasi admin.</p>
+  <div class="payment" id="payment">
+   <h3>Pembayaran QRIS</h3>
+   <div class="qris-name">SPACE ECOSYSTEM</div>
+   <img src="assets/qris-space.jpg" alt="QRIS pembayaran SPACE ECOSYSTEM">
+   <p class="note">Scan menggunakan aplikasi pembayaran yang mendukung QRIS. Masukkan atau periksa nominal sesuai total pesanan sebelum membayar.</p>
+   <p class="note">Pembayaran QRIS ini bersifat statis. Konfirmasi pembayaran dilakukan secara manual oleh admin.</p>
+  </div>
  </div>
 </main>
 
 <footer>
- TOKO SPACE © 2026<br>
- Your Trusted Game Top Up Store
+ SPACE DIAMONDS © 2026<br>
+ Top Up Game Favoritmu
 </footer>
 
 <script>
 const packages = {
- "Free Fire": [
-  {name:"355 Diamonds",price:46000},
-  {name:"655 Diamonds",price:87000}
- ],
- "Mobile Legends": [],
- "PUBG Mobile": [],
- "Genshin Impact": []
+ "Free Fire": {
+  "Diamond": [
+   {name:"12 DM",price:2000},
+   {name:"25 DM",price:5000},
+   {name:"50 DM",price:7000},
+   {name:"100 DM",price:13000},
+   {name:"140 DM",price:19000},
+   {name:"210 DM",price:28000},
+   {name:"355 DM",price:46000},
+   {name:"510 DM",price:68000},
+   {name:"655 DM",price:87000},
+   {name:"1.075 DM",price:135000},
+   {name:"1.450 DM",price:180000},
+   {name:"2.180 DM",price:270000},
+   {name:"3.640 DM",price:450000},
+   {name:"7.290 DM",price:900000}
+  ],
+  "Membership Mingguan": [{name:"Membership Mingguan",price:28000}],
+  "Membership Bulanan": [{name:"Membership Bulanan",price:85000}],
+  "Booyah Card": [{name:"Booyah Card",price:44000}]
+ },
+ "Mobile Legends": {},
+ "PUBG Mobile": {},
+ "Genshin Impact": {}
 };
+
+function updatePackages(){
+ const category=document.getElementById("category").value;
+ const select=document.getElementById("package");
+ select.innerHTML='<option value="">Pilih nominal</option>';
+ const list=(packages[game] && packages[game][category]) || [];
+ list.forEach((p,i)=>{
+  select.add(new Option(p.name+" - Rp"+p.price.toLocaleString("id-ID"),i));
+ });
+ selectedPrice=0;
+ document.getElementById("price").textContent="Rp0";
+}
 
 let game="Free Fire";
 let selectedPrice=0;
@@ -132,17 +181,13 @@ function chooseGame(name,el){
  game=name;
  document.querySelectorAll(".game").forEach(x=>x.classList.remove("active"));
  el.classList.add("active");
- const select=document.getElementById("package");
- select.innerHTML='<option value="">Pilih nominal</option>';
- packages[name].forEach((p,i)=>{
-  select.add(new Option(p.name+" - Rp"+p.price.toLocaleString("id-ID"),i));
- });
- selectedPrice=0;
- document.getElementById("price").textContent="Rp0";
+ updatePackages();
 }
 
+document.getElementById("category").addEventListener("change",updatePackages);
 document.getElementById("package").addEventListener("change",function(){
- const p=packages[game][this.value];
+ const category=document.getElementById("category").value;
+ const p=(packages[game] && packages[game][category]) ? packages[game][category][this.value] : null;
  selectedPrice=p?p.price:0;
  document.getElementById("price").textContent=
  "Rp"+selectedPrice.toLocaleString("id-ID");
@@ -155,11 +200,13 @@ function order(){
   alert("Lengkapi ID Player dan nominal top up.");
   return;
  }
- const item=packages[game][select.value];
+ const category=document.getElementById("category").value;
+ const item=packages[game][category][select.value];
  const message=
  "Halo TOKO SPACE, saya ingin memesan:%0A"+
  "Game: "+game+"%0A"+
  "ID Player: "+player+"%0A"+
+ "Kategori: "+category+"%0A"+
  "Nominal: "+item.name+"%0A"+
  "Total: Rp"+selectedPrice.toLocaleString("id-ID")+
  "%0A%0AMohon informasi pembayaran QRIS.";
