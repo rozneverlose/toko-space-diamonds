@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPACE DIAMONDS - Game Top Up</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b0d12;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:24px 7%;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid #252936;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:#55a8ff}
+header small{color:#aab1c0}
+main{max-width:950px;margin:auto;padding:35px 18px}
+.hero{margin-bottom:30px}
+.hero h1{font-size:36px;margin-bottom:8px}
+.hero p{color:#9ca6b8}
+.section{font-size:19px;margin:28px 0 15px}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.game{
+ background:#171b25;border:1px solid #303747;
+ border-radius:12px;padding:18px 8px;
+ text-align:center;cursor:pointer;color:white;
+}
+.game.active{border:2px solid #55a8ff;background:#17283b}
+.game b{display:block;margin-top:10px;font-size:13px}
+.game .emoji{font-size:30px}
+.game-logo{width:100%;max-width:130px;height:62px;object-fit:contain;display:block;margin:0 auto 8px}
+.payment{margin-top:18px;padding:18px;background:#101722;border:1px solid #34445b;border-radius:14px;text-align:center}
+.payment img{display:block;width:min(100%,360px);height:auto;margin:14px auto;border-radius:8px;background:#fff}
+.payment h3{margin:4px 0 8px}.payment .note{max-width:520px;margin:8px auto}
+.qris-name{font-weight:bold;color:#fff}
+.panel{
+ background:#151923;border:1px solid #303747;
+ border-radius:15px;padding:20px;margin-top:16px;
+}
+label{display:block;margin:16px 0 8px;color:#cbd3e1}
+input,select{
+ width:100%;padding:14px;border-radius:9px;
+ background:#0d111a;border:1px solid #384154;
+ color:white;font-size:15px;
+}
+button{
+ width:100%;padding:15px;border:0;border-radius:9px;
+ background:#2488e8;color:white;font-size:16px;
+ font-weight:bold;cursor:pointer;margin-top:18px;
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+.note{color:#9ca6b8;font-size:12px;line-height:1.6}
+.total{
+ display:flex;justify-content:space-between;
+ margin-top:20px;font-size:18px;font-weight:bold;
+}
+footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
+@media(max-width:550px){
+ .games{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:29px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">SPACE <span>DIAMONDS</span></div>
+ <small>SPACE DIAMONDS</small>
+</header>
+
+<main>
+ <div class="hero">
+  <h1>Top Up Game Favoritmu</h1>
+  <p>Top up cepat, mudah, dan praktis bersama Space Diamonds.</p>
+ </div>
+
+ <div class="section">1. Pilih Game</div>
+ <div class="games">
+  <div class="game active" onclick="chooseGame('Free Fire',this)">
+   <img class="game-logo" src="assets/free-fire-logo.webp" alt="Logo Free Fire"><b>Free Fire</b>
+  </div>
+  <div class="game" onclick="chooseGame('Mobile Legends',this)">
+   <span class="emoji">⚔️</span><b>Mobile Legends</b>
+  </div>
+  <div class="game" onclick="chooseGame('PUBG Mobile',this)">
+   <span class="emoji">🎯</span><b>PUBG Mobile</b>
+  </div>
+  <div class="game" onclick="chooseGame('Genshin Impact',this)">
+   <span class="emoji">✨</span><b>Genshin Impact</b>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="section">2. Detail Pesanan</div>
+  <label>Kategori Free Fire</label>
+  <select id="category">
+   <option value="Diamond">Diamond</option>
+   <option value="Membership Mingguan">Membership Mingguan</option>
+   <option value="Membership Bulanan">Membership Bulanan</option>
+   <option value="Booyah Card">Booyah Card</option>
+  </select>
+
+  <label>ID Player</label>
+  <input id="player" placeholder="Masukkan ID Player">
+
+  <label>Nominal Top Up</label>
+  <select id="package">
+   <option value="">Pilih nominal</option>
+  </select>
+
+  <div class="total">
+   <span>Total</span>
+   <span id="price">Rp0</span>
+  </div>
+
+  <button onclick="order()">Pesan Sekarang via WhatsApp</button>
+  <p class="note">Setelah membuat pesanan melalui WhatsApp, scan QRIS di bawah ini. Pastikan nominal pembayaran sesuai total pesanan. Pesanan diproses setelah pembayaran masuk dan diverifikasi admin.</p>
+  <div class="payment" id="payment">
+   <h3>Pembayaran QRIS</h3>
+   <div class="qris-name">SPACE ECOSYSTEM</div>
+   <img src="assets/qris-space.jpg" alt="QRIS pembayaran SPACE ECOSYSTEM">
+   <p class="note">Scan menggunakan aplikasi pembayaran yang mendukung QRIS. Masukkan atau periksa nominal sesuai total pesanan sebelum membayar.</p>
+   <p class="note">Pembayaran QRIS ini bersifat statis. Konfirmasi pembayaran dilakukan secara manual oleh admin.</p>
+  </div>
+ </div>
+</main>
+
+<footer>
+ SPACE DIAMONDS © 2026<br>
+ Top Up Game Favoritmu
+</footer>
+
+<script>
+const packages = {
+ "Free Fire": {
+  "Diamond": [
+   {name:"12 DM",price:2000},
+   {name:"25 DM",price:5000},
+   {name:"50 DM",price:7000},
+   {name:"100 DM",price:13000},
+   {name:"140 DM",price:19000},
+   {name:"210 DM",price:28000},
+   {name:"355 DM",price:46000},
+   {name:"510 DM",price:68000},
+   {name:"655 DM",price:87000},
+   {name:"1.075 DM",price:135000},
+   {name:"1.450 DM",price:180000},
+   {name:"2.180 DM",price:270000},
+   {name:"3.640 DM",price:450000},
+   {name:"7.290 DM",price:900000}
+  ],
+  "Membership Mingguan": [{name:"Membership Mingguan",price:28000}],
+  "Membership Bulanan": [{name:"Membership Bulanan",price:85000}],
+  "Booyah Card": [{name:"Booyah Card",price:44000}]
+ },
+ "Mobile Legends": {},
+ "PUBG Mobile": {},
+ "Genshin Impact": {}
+};
+
+function updatePackages(){
+ const category=document.getElementById("category").value;
+ const select=document.getElementById("package");
+ select.innerHTML='<option value="">Pilih nominal</option>';
+ const list=(packages[game] && packages[game][category]) || [];
+ list.forEach((p,i)=>{
+  select.add(new Option(p.name+" - Rp"+p.price.toLocaleString("id-ID"),i));
+ });
+ selectedPrice=0;
+ document.getElementById("price").textContent="Rp0";
+}
+
+let game="Free Fire";
+let selectedPrice=0;
+
+function chooseGame(name,el){
+ game=name;
+ document.querySelectorAll(".game").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+ updatePackages();
+}
+
+document.getElementById("category").addEventListener("change",updatePackages);
+document.getElementById("package").addEventListener("change",function(){
+ const category=document.getElementById("category").value;
+ const p=(packages[game] && packages[game][category]) ? packages[game][category][this.value] : null;
+ selectedPrice=p?p.price:0;
+ document.getElementById("price").textContent=
+ "Rp"+selectedPrice.toLocaleString("id-ID");
+});
+
+function order(){
+ const player=document.getElementById("player").value.trim();
+ const select=document.getElementById("package");
+ if(!player||select.value===""){
+  alert("Lengkapi ID Player dan nominal top up.");
+  return;
+ }
+ const category=document.getElementById("category").value;
+ const item=packages[game][category][select.value];
+ const message=
+ "Halo TOKO SPACE, saya ingin memesan:%0A"+
+ "Game: "+game+"%0A"+
+ "ID Player: "+player+"%0A"+
+ "Kategori: "+category+"%0A"+
+ "Nominal: "+item.name+"%0A"+
+ "Total: Rp"+selectedPrice.toLocaleString("id-ID")+
+ "%0A%0AMohon informasi pembayaran QRIS.";
+ window.open("https://wa.me/6282260325628?text="+message,"_blank");
+}
+
+chooseGame("Free Fire",document.querySelector(".game"));
+</script>
+</body>
+</html>
