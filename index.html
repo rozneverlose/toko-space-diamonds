@@ -31,8 +31,10 @@ main{max-width:950px;margin:auto;padding:35px 18px}
 }
 .game.active{border:2px solid #55a8ff;background:#17283b}
 .game b{display:block;margin-top:10px;font-size:13px}
-.game .emoji{font-size:30px}
 .game-logo{width:58px;height:58px;object-fit:cover;border-radius:10px;display:block;margin:0 auto}
+.pahala-game-logo{width:58px;height:58px;object-fit:cover;border-radius:10px;display:block;margin:0 auto}
+.pahala-reminder{display:none;margin:10px auto 18px;padding:11px 14px;max-width:520px;text-align:center;border:1px solid rgba(255,203,74,.5);border-radius:10px;background:linear-gradient(135deg,rgba(30,75,145,.75),rgba(130,86,20,.35));color:#ffe39a;font-size:13px;font-weight:800;letter-spacing:.35px;line-height:1.5}
+.pahala-reminder.active{display:block}
 .panel{
  background:#151923;border:1px solid #303747;
  border-radius:15px;padding:20px;margin-top:16px;
@@ -55,6 +57,18 @@ button:disabled{opacity:.4;cursor:not-allowed}
  margin-top:20px;font-size:18px;font-weight:bold;
 }
 footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
+/* Running text TOKO SPACE */
+.ticker{height:38px;overflow:hidden;position:relative;display:flex;align-items:center;
+ background:linear-gradient(90deg,#101827,#111322 50%,#101827);
+ border-bottom:1px solid rgba(85,168,255,.22);}
+.ticker-track{display:flex;align-items:center;width:max-content;white-space:nowrap;
+ animation:space-marquee 24s linear infinite;will-change:transform;}
+.ticker-group{display:flex;align-items:center;gap:38px;flex-shrink:0;padding-right:38px;}
+.ticker span{font-size:12px;font-weight:800;letter-spacing:2px;color:#b9e6ff;
+ text-shadow:0 0 5px rgba(85,190,255,.85),0 0 13px rgba(85,140,255,.55);}
+.ticker .ticker-dot{color:#7c8cff;text-shadow:0 0 9px #738cff;font-size:14px;}
+@keyframes space-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 
 .qris-image{display:block;width:min(100%,420px);height:auto;margin:18px auto;border-radius:10px;background:#fff}
 .payment-instruction{color:#d6deeb;font-size:14px;line-height:1.7}
@@ -71,6 +85,12 @@ footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
  <div class="logo">TOKO <span>SPACE</span></div>
  <small>IG @tokospacediamonds</small>
 </header>
+<div class="ticker" aria-label="Running text TOKO SPACE">
+ <div class="ticker-track">
+  <div class="ticker-group"><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span></div>
+  <div class="ticker-group" aria-hidden="true"><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span></div>
+ </div>
+</div>
 
 <main>
  <div class="hero">
@@ -90,11 +110,15 @@ footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
    <img class="game-logo" src="assets/pubg-mobile.webp" alt="Logo PUBG Mobile"><b>PUBG Mobile</b>
   </div>
   <div class="game" onclick="chooseGame('Robux',this)">
-   <img class="game-logo" src="assets/roblox.webp" alt="Logo Robux"><b>Robux</b>
+   <img class="game-logo" src="assets/roblox.webp" alt="Logo Roblox"><b>Roblox</b>
+  </div>
+  <div class="game" onclick="chooseGame('Pahala Surga',this)">
+   <img class="pahala-game-logo" src="assets/pahala-surga-logo-hd.png" alt="Logo Pahala Surga"><b>PAHALA SURGA</b>
   </div>
  </div>
 
  <div class="panel">
+  <p id="pahala-reminder" class="pahala-reminder" aria-live="polite">😇 SCAN QR BIAR BENERAN DAPET PAHALA SURGA 😇</p>
   <div class="section">2. Detail Pesanan</div>
 
   <div id="category-wrap">
@@ -225,6 +249,16 @@ const packages = {
    {name:"7.000 Robux",price:1120000},{name:"8.000 Robux",price:1280000},{name:"9.000 Robux",price:1220000},
    {name:"10.000 Robux",price:1350000}
   ]
+ },
+ "Pahala Surga": {
+  "LESEHAN SURGA": [{name:"LESEHAN SURGA",price:1000}],
+  "KURSI SURGA": [{name:"KURSI SURGA",price:5000}],
+  "KURSI + BANTAL SURGA": [{name:"KURSI + BANTAL SURGA",price:10000}],
+  "SOFA SURGA": [{name:"SOFA SURGA",price:20000}],
+  "SOFA VIP SURGA": [{name:"SOFA VIP SURGA",price:50000}],
+  "SOFA VVIP SURGA": [{name:"SOFA VVIP SURGA",price:100000}],
+  "KURSI PIJAT SURGA": [{name:"KURSI PIJAT SURGA",price:150000}],
+  "KURSI PIJAT SURGA (INCLUDE BIDADARI)": [{name:"KURSI PIJAT SURGA (INCLUDE BIDADARI)",price:200000}]
  }
 };
 
@@ -234,8 +268,11 @@ let selectedPrice=0;
 function updatePlayerField(){
  const isRobux=(game==="Robux");
  const isMobileLegends=(game==="Mobile Legends");
+ const isPahala=(game==="Pahala Surga");
  const label=document.getElementById("player-label");
  const input=document.getElementById("player");
+ label.style.display=isPahala?"none":"block";
+ input.style.display=isPahala?"none":"block";
  const zoneWrap=document.getElementById("zone-wrap");
  if(isRobux){
   label.textContent="Username Roblox";
@@ -250,6 +287,12 @@ function updatePlayerField(){
  zoneWrap.style.display=isMobileLegends?"block":"none";
 }
 
+function categoryDisplay(cat){
+ // Opsi kategori untuk Free Fire, Roblox, dan Mobile Legends ditampilkan CAPSLOCK.
+ if(["Free Fire","Robux","Mobile Legends"].includes(game)) return cat.toUpperCase();
+ return cat;
+}
+
 function updateCategories(){
  const wrap=document.getElementById("category-wrap");
  const label=document.getElementById("category-label");
@@ -261,8 +304,8 @@ function updateCategories(){
   wrap.style.display="none";
  }else{
   wrap.style.display="block";
-  label.textContent="Kategori "+game;
-  categories.forEach(cat=>categorySelect.add(new Option(cat,cat)));
+  label.textContent=game==="Pahala Surga"?"PILIHAN PAHALA SURGA":"KATEGORI "+(game==="Robux"?"ROBLOX":game.toUpperCase());
+  categories.forEach(cat=>categorySelect.add(new Option(categoryDisplay(cat),cat)));
  }
  updatePackages();
 }
@@ -281,9 +324,19 @@ function updatePackages(){
   return;
  }
 
- select.add(new Option("Pilih nominal",""));
+ if(game==="Pahala Surga"){
+  const item=list[0];
+  const formatted="Rp"+item.price.toLocaleString("id-ID");
+  select.add(new Option(formatted,"0"));
+  select.value="0";
+  selectedPrice=item.price;
+  document.getElementById("price").textContent=formatted;
+  return;
+ }
+
+ select.add(new Option(["Free Fire","Robux","Mobile Legends"].includes(game)?"PILIH NOMINAL":"Pilih nominal",""));
  list.forEach((p,i)=>{
-  select.add(new Option(p.name+" - Rp"+p.price.toLocaleString("id-ID"),i));
+  select.add(new Option((["Free Fire","Robux","Mobile Legends"].includes(game)?p.name.toUpperCase():p.name)+" - Rp"+p.price.toLocaleString("id-ID"),i));
  });
 
  if(list.length===1){
@@ -301,9 +354,9 @@ function updateRobuxNote(category){
  const note=document.getElementById("robux-note");
  if(game!=="Robux" || !category){note.style.display="none";note.innerHTML="";return;}
  note.style.display="block";
- if(category==="Robux via Username"){
+ if(category==="ROBUX VIA USERNAME"){
   note.innerHTML="<strong>Catatan Robux via Username</strong><br>Pengiriman Robux melalui username Roblox.<br>Tidak perlu memberikan password atau akses login akun.<br>Proses lebih praktis tanpa menunggu masa pending Gamepass.<br>Pastikan data akun diisi dengan benar agar proses berjalan lancar.";
- }else if(category==="Robux via Gamepass (5 Hari)"){
+ }else if(category==="ROBUX VIA GAMEPASS (5 HARI)"){
   note.innerHTML="<strong>Catatan Khusus Robux via Gamepass (5 Hari)</strong><br><br><strong>1. Buat Gamepass</strong><br>1. Buka situs Roblox di browser (di HP, aktifkan Situs Desktop / Desktop site), lalu login dan masuk ke Create / Dashboard.<br>2. Pilih experience kamu (harus sudah dipublikasikan).<br>3. Buka menu Monetization &gt; Passes (di beberapa tampilan disebut Tiket), lalu klik Create a Pass.<br>4. Isi nama (bebas), lalu klik Create Pass.<br><br><strong>2. Setting Harga Robux &amp; Aktifkan Penjualan</strong><br>1. Klik Gamepass yang baru dibuat (status awalnya biasanya belum dijual).<br>2. Masuk ke tab Sales.<br>3. Nyalakan Item for Sale.<br>4. Masukkan jumlah Robux sesuai arahan admin (chat WhatsApp).<br>5. Klik Save Changes.";
  }else{
   note.style.display="none";
@@ -315,6 +368,8 @@ function chooseGame(name,el){
  game=name;
  document.querySelectorAll(".game").forEach(x=>x.classList.remove("active"));
  el.classList.add("active");
+ const pahalaReminder=document.getElementById("pahala-reminder");
+ pahalaReminder.classList.toggle("active",name==="Pahala Surga");
  updatePlayerField();
  updateCategories();
 }
@@ -337,8 +392,9 @@ function order(){
  const list=(packages[game] && packages[game][category]) || [];
  const item=list[select.value];
  const isMobileLegends=(game==="Mobile Legends");
+ const isPahala=(game==="Pahala Surga");
  const playerLabel=(game==="Robux")?"Username Roblox":(isMobileLegends?"User ID":"ID Player");
- if(!player||!item||(isMobileLegends&&!zoneId)){
+ if((!isPahala&&!player)||!item||(isMobileLegends&&!zoneId)){
   alert(isMobileLegends?"Lengkapi User ID, Zone ID, dan nominal top up.":"Lengkapi "+playerLabel+" dan nominal top up.");
   return;
  }
@@ -346,7 +402,7 @@ function order(){
  "Halo TOKO SPACE, saya ingin memesan:%0A"+
  "Game: "+game+"%0A"+
  (category ? "Kategori: "+category+"%0A" : "")+
- playerLabel+": "+player+"%0A"+
+ (isPahala ? "" : playerLabel+": "+player+"%0A")+
  (isMobileLegends ? "Zone ID: "+zoneId+"%0A" : "")+
  "Nominal: "+item.name+"%0A"+
  "Total: Rp"+selectedPrice.toLocaleString("id-ID")+
