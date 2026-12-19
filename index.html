@@ -105,6 +105,11 @@ footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
   <label id="player-label" for="player">ID Player</label>
   <input id="player" placeholder="Masukkan ID Player">
 
+  <div id="zone-wrap" style="display:none">
+   <label for="zone-id">Zone ID</label>
+   <input id="zone-id" placeholder="Masukkan Zone ID" inputmode="numeric">
+  </div>
+
   <div id="robux-note" class="note" style="display:none;margin-top:12px"></div>
 
   <label for="package">Nominal Top Up</label>
@@ -183,7 +188,21 @@ const packages = {
    {name:"Booyah Pass Card",price:44000}
   ]
  },
- "Mobile Legends": {},
+ "Mobile Legends": {
+  "Diamond": [
+   {name:"5 DM",price:2000},{name:"10 DM",price:3700},{name:"12 DM",price:4100},
+   {name:"19 DM",price:6400},{name:"28 DM",price:9400},{name:"44 DM",price:15000},
+   {name:"59 DM",price:19900},{name:"74 DM",price:25600},{name:"85 DM",price:29000},
+   {name:"170 DM",price:58000},{name:"222 DM",price:76100},{name:"240 DM",price:81800},
+   {name:"296 DM",price:96600},{name:"370 DM",price:122200},{name:"408 DM",price:138400},
+   {name:"568 DM",price:189600},{name:"875 DM",price:291900},{name:"966 DM",price:323500},
+   {name:"2.010 DM",price:643500},{name:"4.830 DM",price:1509600}
+  ],
+  "Weekly Diamond Pass": [
+   {name:"WDP x1",price:37300},{name:"WDP x2",price:74800},{name:"WDP x3",price:112300},
+   {name:"WDP x4",price:149800},{name:"WDP x5",price:187300}
+  ]
+ },
  "PUBG Mobile": {},
  "Robux": {
   "ROBUX VIA USERNAME": [
@@ -214,15 +233,21 @@ let selectedPrice=0;
 
 function updatePlayerField(){
  const isRobux=(game==="Robux");
+ const isMobileLegends=(game==="Mobile Legends");
  const label=document.getElementById("player-label");
  const input=document.getElementById("player");
+ const zoneWrap=document.getElementById("zone-wrap");
  if(isRobux){
   label.textContent="Username Roblox";
   input.placeholder="Masukkan Username Roblox";
+ }else if(isMobileLegends){
+  label.textContent="User ID";
+  input.placeholder="Masukkan User ID Mobile Legends";
  }else{
   label.textContent="ID Player";
   input.placeholder="Masukkan ID Player";
  }
+ zoneWrap.style.display=isMobileLegends?"block":"none";
 }
 
 function updateCategories(){
@@ -306,13 +331,15 @@ document.getElementById("package").addEventListener("change",function(){
 
 function order(){
  const player=document.getElementById("player").value.trim();
+ const zoneId=document.getElementById("zone-id").value.trim();
  const select=document.getElementById("package");
  const category=document.getElementById("category").value;
  const list=(packages[game] && packages[game][category]) || [];
  const item=list[select.value];
- const playerLabel=(game==="Robux")?"Username Roblox":"ID Player";
- if(!player||!item){
-  alert("Lengkapi "+playerLabel+" dan nominal top up.");
+ const isMobileLegends=(game==="Mobile Legends");
+ const playerLabel=(game==="Robux")?"Username Roblox":(isMobileLegends?"User ID":"ID Player");
+ if(!player||!item||(isMobileLegends&&!zoneId)){
+  alert(isMobileLegends?"Lengkapi User ID, Zone ID, dan nominal top up.":"Lengkapi "+playerLabel+" dan nominal top up.");
   return;
  }
  const message=
@@ -320,6 +347,7 @@ function order(){
  "Game: "+game+"%0A"+
  (category ? "Kategori: "+category+"%0A" : "")+
  playerLabel+": "+player+"%0A"+
+ (isMobileLegends ? "Zone ID: "+zoneId+"%0A" : "")+
  "Nominal: "+item.name+"%0A"+
  "Total: Rp"+selectedPrice.toLocaleString("id-ID")+
  (game==="Robux" && category==="ROBUX VIA LOGIN" ? "%0A%0ASaya sudah menyiapkan email/username akun. Mohon konfirmasi prosedur aman; saya tidak mengirim password melalui chat." : "%0A%0AMohon informasi pembayaran QRIS.");
