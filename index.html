@@ -58,16 +58,16 @@ button:disabled{opacity:.4;cursor:not-allowed}
 }
 footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
 /* Running text TOKO SPACE */
-.ticker{height:38px;overflow:hidden;position:relative;display:flex;align-items:center;
+.ticker{height:40px;overflow:hidden;position:relative;display:flex;align-items:center;
  background:linear-gradient(90deg,#101827,#111322 50%,#101827);
  border-bottom:1px solid rgba(85,168,255,.22);}
 .ticker-track{display:flex;align-items:center;width:max-content;white-space:nowrap;
- animation:space-marquee 40s linear infinite;will-change:transform;}
-.ticker-group{display:flex;align-items:center;gap:38px;flex-shrink:0;padding-right:38px;}
-.ticker span{font-size:12px;font-weight:800;letter-spacing:2px;color:#b9e6ff;
+ animation:space-marquee 40s linear infinite;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden;}
+.ticker-group{display:flex;align-items:center;gap:34px;flex-shrink:0;padding-right:34px;}
+.ticker span{font-size:15px;font-weight:800;letter-spacing:1.4px;color:#b9e6ff;
  text-shadow:0 0 5px rgba(85,190,255,.85),0 0 13px rgba(85,140,255,.55);}
-.ticker .ticker-dot{color:#7c8cff;text-shadow:0 0 9px #738cff;font-size:14px;}
-@keyframes space-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker .ticker-dot{color:#7c8cff;text-shadow:0 0 9px #738cff;font-size:17px;}
+@keyframes space-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 
 .qris-image{display:block;width:min(100%,420px);height:auto;margin:18px auto;border-radius:10px;background:#fff}
@@ -87,8 +87,8 @@ footer{text-align:center;color:#7f899b;padding:30px;font-size:12px}
 </header>
 <div class="ticker" aria-label="Running text TOKO SPACE">
  <div class="ticker-track">
-  <div class="ticker-group"><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BUKA 24/7 SAMPE KIAMAT</span><span class="ticker-dot">✦</span><span>SAMA I U GAADA KABAR, PAS SAMA DIA U SEKAMAR #freekitiw</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BUKA 24/7 SAMPE KIAMAT</span><span class="ticker-dot">✦</span><span>SAMA I U GAADA KABAR, PAS SAMA DIA U SEKAMAR #freekitiw</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BUKA 24/7 SAMPE KIAMAT</span><span class="ticker-dot">✦</span><span>SAMA I U GAADA KABAR, PAS SAMA DIA U SEKAMAR #freekitiw</span></div>
-  <div class="ticker-group" aria-hidden="true"><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BUKA 24/7 SAMPE KIAMAT</span><span class="ticker-dot">✦</span><span>SAMA I U GAADA KABAR, PAS SAMA DIA U SEKAMAR #freekitiw</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BUKA 24/7 SAMPE KIAMAT</span><span class="ticker-dot">✦</span><span>SAMA I U GAADA KABAR, PAS SAMA DIA U SEKAMAR #freekitiw</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BUKA 24/7 SAMPE KIAMAT</span><span class="ticker-dot">✦</span><span>SAMA I U GAADA KABAR, PAS SAMA DIA U SEKAMAR #freekitiw</span></div>
+  <div class="ticker-group"><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BUKA 24/7 SAMPE KIAMAT</span><span class="ticker-dot">✦</span><span>SAMA I U GAADA KABAR, PAS SAMA DIA U SEKAMAR #freekitiw</span><span class="ticker-dot">✦</span><span>INDONESIA NEGARA HUKUM, ASSALAMUALAIKUM</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BUKA 24/7 SAMPE KIAMAT</span><span class="ticker-dot">✦</span><span>SAMA I U GAADA KABAR, PAS SAMA DIA U SEKAMAR #freekitiw</span><span class="ticker-dot">✦</span><span>INDONESIA NEGARA HUKUM, ASSALAMUALAIKUM</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BUKA 24/7 SAMPE KIAMAT</span><span class="ticker-dot">✦</span><span>SAMA I U GAADA KABAR, PAS SAMA DIA U SEKAMAR #freekitiw</span><span class="ticker-dot">✦</span><span>INDONESIA NEGARA HUKUM, ASSALAMUALAIKUM</span></div>
+  <div class="ticker-group" aria-hidden="true"><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BUKA 24/7 SAMPE KIAMAT</span><span class="ticker-dot">✦</span><span>SAMA I U GAADA KABAR, PAS SAMA DIA U SEKAMAR #freekitiw</span><span class="ticker-dot">✦</span><span>INDONESIA NEGARA HUKUM, ASSALAMUALAIKUM</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BUKA 24/7 SAMPE KIAMAT</span><span class="ticker-dot">✦</span><span>SAMA I U GAADA KABAR, PAS SAMA DIA U SEKAMAR #freekitiw</span><span class="ticker-dot">✦</span><span>INDONESIA NEGARA HUKUM, ASSALAMUALAIKUM</span><span class="ticker-dot">✦</span><span>BISA TOPUP PAHALA SURGA JUGA KAKA</span><span class="ticker-dot">✦</span><span>BUKA 24/7 SAMPE KIAMAT</span><span class="ticker-dot">✦</span><span>SAMA I U GAADA KABAR, PAS SAMA DIA U SEKAMAR #freekitiw</span><span class="ticker-dot">✦</span><span>INDONESIA NEGARA HUKUM, ASSALAMUALAIKUM</span></div>
  </div>
 </div>
 
